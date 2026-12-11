@@ -52,6 +52,7 @@ css/sessions.css
 css/kiosk.css
 css/popout.css
 css/reader.css
+css/skin-layout.css
 css/variables.css
 glue/style-close-body-open.html
 js/auth-headers.js
@@ -84,6 +85,8 @@ html/faq.html
 html/skin-coach.html
 glue/main-script-open.html
 js/core.js
+js/charts.js
+js/widgets.js
 js/progressive.js
 js/feedback.js
 js/sections.js
