@@ -209,6 +209,18 @@
                     "type": "string"
                   },
                   "type": "object"
+                },
+                "widgets": {
+                  "additionalProperties": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "chart": {
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "object"
                 }
               },
               "type": "object"

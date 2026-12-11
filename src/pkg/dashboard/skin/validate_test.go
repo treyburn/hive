@@ -85,8 +85,11 @@ var ruleCases = map[string]func(s *Skin){
 	CodeLayoutSpan:       func(s *Skin) { setBase(s, func(l *Layout) { l.Spans["agents-section"] = "quarter" }) },
 	CodeLayoutOrderDup:   func(s *Skin) { setBase(s, func(l *Layout) { l.Order = append(l.Order, "agents-section") }) },
 	CodeLayoutRegion:     func(s *Skin) { setBase(s, func(l *Layout) { l.Regions["footer"] = []string{"faq-section"} }) },
-	CodeFeelChoice:       func(s *Skin) { s.Spec.Feel.Density = "huge" },
-	CodeFeelTypeScale:    func(s *Skin) { s.Spec.Feel.TypeScale = 2 },
+	CodeLayoutWidgetChart: func(s *Skin) {
+		setBase(s, func(l *Layout) { l.Widgets = map[string]WidgetPrefs{"throughput.trend": {Chart: "donut"}} })
+	},
+	CodeFeelChoice:    func(s *Skin) { s.Spec.Feel.Density = "huge" },
+	CodeFeelTypeScale: func(s *Skin) { s.Spec.Feel.TypeScale = 2 },
 	CodeAssetCount: func(s *Skin) {
 		for i := 0; i < MaxAssets; i++ {
 			s.Spec.Assets[fmt.Sprintf("icon-%d.svg", i)] = "data:image/svg+xml,%3Csvg/%3E"

@@ -97,6 +97,7 @@ func (s *Server) handleSkinsList(w http.ResponseWriter, r *http.Request) {
 		"safe":            skin.DefaultID,
 		"viewer_choice":   cfg.Skins.ViewerChoiceEnabled(),
 		"allowed_sources": cfg.Skins.AllowedSourcesOrDefault(),
+		"lock_layout":     cfg.Skins.LockLayout,
 	})
 }
 

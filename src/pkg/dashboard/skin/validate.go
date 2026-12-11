@@ -275,6 +275,28 @@ func (c *checker) layout(path string, l Layout) {
 				"Use "+list(regions, "or")+".")
 		}
 	}
+	// Widget ids the registry does not know are ignored at compile time
+	// (RFC #22969: unknown widget → ignored with a Studio warning), so only
+	// the chart kind of a known widget is validated here.
+	for _, id := range sortedKeys(l.Widgets) {
+		chart := l.Widgets[id].Chart
+		if chart == "" {
+			continue
+		}
+		def, known := Widget(id)
+		switch {
+		case !known:
+			continue
+		case !slices.Contains(def.Charts, chart):
+			c.add(CodeLayoutWidgetChart, path+".widgets."+id+".chart",
+				fmt.Sprintf("The chart %q for the widget %s in %s.widgets is not one that widget can show.", chart, id, path),
+				"Use one of "+widgetChartLabel(id)+" for "+id+", or remove chart to keep the widget's own chart.")
+		case !slices.Contains(ChartKindNames, chart):
+			c.add(CodeLayoutWidgetChart, path+".widgets."+id+".chart",
+				fmt.Sprintf("The chart %q in %s.widgets is not a chart kind Hive renders.", chart, path),
+				"Use one of "+list(ChartKindNames, "or")+".")
+		}
+	}
 }
 
 func (c *checker) assets(assets map[string]string) {

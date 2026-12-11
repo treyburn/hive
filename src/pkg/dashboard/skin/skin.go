@@ -149,10 +149,19 @@ type FormFactorLayouts map[string]Layout
 // Layout arranges dashboard sections. order lists sections first; the rest
 // keep template order unless only is true.
 type Layout struct {
-	Order    []string            `json:"order,omitempty" yaml:"order,omitempty"`
-	Hide     []string            `json:"hide,omitempty" yaml:"hide,omitempty"`
-	Collapse []string            `json:"collapse,omitempty" yaml:"collapse,omitempty"`
-	Only     bool                `json:"only,omitempty" yaml:"only,omitempty"`
-	Spans    map[string]string   `json:"spans,omitempty" yaml:"spans,omitempty"`
-	Regions  map[string][]string `json:"regions,omitempty" yaml:"regions,omitempty"`
+	Order    []string               `json:"order,omitempty" yaml:"order,omitempty"`
+	Hide     []string               `json:"hide,omitempty" yaml:"hide,omitempty"`
+	Collapse []string               `json:"collapse,omitempty" yaml:"collapse,omitempty"`
+	Only     bool                   `json:"only,omitempty" yaml:"only,omitempty"`
+	Spans    map[string]string      `json:"spans,omitempty" yaml:"spans,omitempty"`
+	Regions  map[string][]string    `json:"regions,omitempty" yaml:"regions,omitempty"`
+	Widgets  map[string]WidgetPrefs `json:"widgets,omitempty" yaml:"widgets,omitempty"`
+}
+
+// WidgetPrefs is what a skin sets for one widget inside a layout block
+// (RFC #22969 section 4). Chart names a chart kind from js/charts.js that
+// replaces the widget's own render; anything else the Studio may set later
+// joins here.
+type WidgetPrefs struct {
+	Chart string `json:"chart,omitempty" yaml:"chart,omitempty"`
 }

@@ -8,40 +8,41 @@ import (
 // Stable validation codes. A code never changes meaning once released; new
 // rules get new codes.
 const (
-	CodeAPIVersion       = "SKIN-API-001"
-	CodeKind             = "SKIN-KIND-001"
-	CodeKindLayer        = "SKIN-KIND-002"
-	CodeKindLayerOnSkin  = "SKIN-KIND-003"
-	CodeIDMissing        = "SKIN-ID-001"
-	CodeIDFormat         = "SKIN-ID-002"
-	CodeName             = "SKIN-META-001"
-	CodeVersion          = "SKIN-META-002"
-	CodeLicense          = "SKIN-META-003"
-	CodeSurface          = "SKIN-META-004"
-	CodeRemixOf          = "SKIN-META-005"
-	CodeThemeToken       = "SKIN-THEME-001" // #nosec G101 -- a validation message code, not a credential
-	CodeThemeTokenValue  = "SKIN-THEME-002" // #nosec G101 -- a validation message code, not a credential
-	CodeThemeBackground  = "SKIN-THEME-003"
-	CodeThemeBase        = "SKIN-THEME-004"
-	CodeCSSSize          = "SKIN-CSS-001"
-	CodeCSSDepth         = "SKIN-CSS-002"
-	CodeCSSUnsafe        = "SKIN-CSS-003"
-	CodeLayoutSurface    = "SKIN-LAYOUT-001"
-	CodeLayoutFormFactor = "SKIN-LAYOUT-002"
-	CodeLayoutHideDenied = "SKIN-LAYOUT-003"
-	CodeLayoutHideAlways = "SKIN-LAYOUT-004"
-	CodeLayoutSpan       = "SKIN-LAYOUT-005"
-	CodeLayoutOrderDup   = "SKIN-LAYOUT-006"
-	CodeLayoutRegion     = "SKIN-LAYOUT-007"
-	CodeFeelChoice       = "SKIN-FEEL-001"
-	CodeFeelTypeScale    = "SKIN-FEEL-002"
-	CodeAssetCount       = "SKIN-ASSET-001"
-	CodeAssetSize        = "SKIN-ASSET-002"
-	CodeAssetName        = "SKIN-ASSET-003"
-	CodeAssetKind        = "SKIN-ASSET-004"
-	CodeAssetMissing     = "SKIN-ASSET-005"
-	CodeBundleSize       = "SKIN-BUNDLE-001"
-	CodeDigest           = "SKIN-DIGEST-001"
+	CodeAPIVersion        = "SKIN-API-001"
+	CodeKind              = "SKIN-KIND-001"
+	CodeKindLayer         = "SKIN-KIND-002"
+	CodeKindLayerOnSkin   = "SKIN-KIND-003"
+	CodeIDMissing         = "SKIN-ID-001"
+	CodeIDFormat          = "SKIN-ID-002"
+	CodeName              = "SKIN-META-001"
+	CodeVersion           = "SKIN-META-002"
+	CodeLicense           = "SKIN-META-003"
+	CodeSurface           = "SKIN-META-004"
+	CodeRemixOf           = "SKIN-META-005"
+	CodeThemeToken        = "SKIN-THEME-001" // #nosec G101 -- a validation message code, not a credential
+	CodeThemeTokenValue   = "SKIN-THEME-002" // #nosec G101 -- a validation message code, not a credential
+	CodeThemeBackground   = "SKIN-THEME-003"
+	CodeThemeBase         = "SKIN-THEME-004"
+	CodeCSSSize           = "SKIN-CSS-001"
+	CodeCSSDepth          = "SKIN-CSS-002"
+	CodeCSSUnsafe         = "SKIN-CSS-003"
+	CodeLayoutSurface     = "SKIN-LAYOUT-001"
+	CodeLayoutFormFactor  = "SKIN-LAYOUT-002"
+	CodeLayoutHideDenied  = "SKIN-LAYOUT-003"
+	CodeLayoutHideAlways  = "SKIN-LAYOUT-004"
+	CodeLayoutSpan        = "SKIN-LAYOUT-005"
+	CodeLayoutOrderDup    = "SKIN-LAYOUT-006"
+	CodeLayoutRegion      = "SKIN-LAYOUT-007"
+	CodeLayoutWidgetChart = "SKIN-LAYOUT-008"
+	CodeFeelChoice        = "SKIN-FEEL-001"
+	CodeFeelTypeScale     = "SKIN-FEEL-002"
+	CodeAssetCount        = "SKIN-ASSET-001"
+	CodeAssetSize         = "SKIN-ASSET-002"
+	CodeAssetName         = "SKIN-ASSET-003"
+	CodeAssetKind         = "SKIN-ASSET-004"
+	CodeAssetMissing      = "SKIN-ASSET-005"
+	CodeBundleSize        = "SKIN-BUNDLE-001"
+	CodeDigest            = "SKIN-DIGEST-001"
 )
 
 // Rule is one entry in the validation catalogue.
@@ -77,6 +78,7 @@ var catalogue = []Rule{
 	{CodeLayoutSpan, "spec.layouts", "A span is " + list(spans, "or") + "."},
 	{CodeLayoutOrderDup, "spec.layouts", "A section appears in order at most once."},
 	{CodeLayoutRegion, "spec.layouts", "Regions are " + list(regions, "or") + "."},
+	{CodeLayoutWidgetChart, "spec.layouts", "A widget's chart is one of the kinds that widget can show."},
 	{CodeFeelChoice, "spec.feel", "Each feel setting uses one of its listed choices."},
 	{CodeFeelTypeScale, "spec.feel.type_scale", "type_scale is between 0.85 and 1.4."},
 	{CodeAssetCount, "spec.assets", "A skin carries at most 16 assets."},
