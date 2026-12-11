@@ -619,13 +619,16 @@ var els={};
 var document={getElementById:function(id){if(!els[id])els[id]=new El();return els[id];}};
 ` + src.String() + `
 renderEffectiveVerdicts({min_merged_prs:5,columns:['merged_prs'],rows:[
-  {model:'claude-sonnet-5.5',setup:'legacy / unknown',config_id:'legacy-aaaa',configuration:'legacy | copilot | executor: claude-sonnet-5.5 | prewalk: unknown | advisor: unknown',verdict:'mixed',reason:'r1',merged_prs:6},
+  {model:'claude-sonnet-5.5',effort:'default',effort_label:'default (unverified)',setup:'legacy / unknown',config_id:'legacy-aaaa',configuration:'legacy | copilot | executor: claude-sonnet-5.5 | prewalk: unknown | advisor: unknown',verdict:'mixed',reason:'r1',merged_prs:6},
   {model:'claude-sonnet-5.5',setup:'legacy / unknown',config_id:'legacy-bbbb',configuration:'legacy | claude | executor: claude-sonnet-5.5 | prewalk: unknown | advisor: unknown',verdict:'mixed',reason:'r2',merged_prs:6},
   {model:'claude-opus-5.5',setup:'unknown',config_id:'rc1-cccc',configuration:'omp | executor: claude-opus-5.5 | prewalk: off | advisor: unknown',verdict:'mixed',reason:'r3',merged_prs:6},
-  {model:'claude-opus-5.5',setup:'unknown',config_id:'rc1-dddd',configuration:'omp | executor: claude-opus-5.5 (medium) | prewalk: off | advisor: unknown',verdict:'mixed',reason:'r4',merged_prs:6},
+  {model:'claude-opus-5.5',effort:'medium',effort_label:'medium · default',inferred_runs:1,setup:'unknown',config_id:'rc1-dddd',configuration:'omp | executor: claude-opus-5.5 (medium) | prewalk: off | advisor: unknown',verdict:'mixed',reason:'r4',merged_prs:6},
   {model:'tiny',setup:'unknown',verdict:'not_enough_data',reason:'r5',merged_prs:1}
 ]});
 var html=els['effective-models-verdicts'].innerHTML;
+['<b>claude-sonnet-5.5 (default (unverified))</b>', '<b>claude-opus-5.5 (medium · default)</b>', '<b>tiny (unknown)</b>'].forEach(function(heading){
+  if(!html.includes(heading))throw new Error('missing effort heading: '+heading);
+});
 var re=/<div class="effective-sub effective-verdict-config">([^<]*)<\/div>/g,m,out=[];
 while((m=re.exec(html)))out.push(m[1]);
 console.log(JSON.stringify(out));

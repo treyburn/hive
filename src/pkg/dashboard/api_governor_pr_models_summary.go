@@ -92,6 +92,10 @@ type governorPRModelsSummary struct {
 
 type governorPRModelSummaryRow struct {
 	Model         string `json:"model"`
+	Effort        string `json:"effort"`
+	EffortLabel   string `json:"effort_label"`
+	InferredRuns  int    `json:"inferred_runs,omitempty"`
+	UnknownRuns   int    `json:"unknown_runs,omitempty"`
 	Setup         string `json:"setup"`
 	ConfigID      string `json:"config_id"`
 	Configuration string `json:"configuration"`
@@ -217,6 +221,8 @@ func buildGovernorPRModelsSummary(resp governorPRModelsResponse, sample effectiv
 			}
 			r := governorPRModelSummaryRow{
 				Model: b.Model, Setup: prModelSummarySetup(c.Mode, c.Legacy), ConfigID: c.ConfigID,
+				Effort: governorPRModelEffortKey(c.Effort), EffortLabel: modelStatsEffortLabel(c.Effort, c.InferredRuns),
+				InferredRuns: c.InferredRuns, UnknownRuns: c.UnknownRuns,
 				Configuration: c.Configuration, Legacy: c.Legacy,
 				PRs: c.PRs, MergedPRs: c.Merged, Runs: counts.runs,
 			}

@@ -230,7 +230,7 @@ type contributeEffectiveConfigurations struct {
 // effectiveConfigRow fills a row's configuration fields from rc.
 func effectiveConfigRow(rc RunConfig) contributeEffectiveConfigRow {
 	return contributeEffectiveConfigRow{
-		contributeEffectiveModelRow: contributeEffectiveModelRow{Model: modelfamily.Canonical(rc.ExecutorModel)},
+		contributeEffectiveModelRow: contributeEffectiveModelRow{Model: modelfamily.Canonical(rc.ExecutorModel), Effort: governorPRModelEffortKey(rc.ExecutorEffort)},
 		ConfigID:                    rc.ID,
 		Configuration:               rc.ConfigLabel(),
 		Mode:                        rc.Mode,
@@ -296,6 +296,7 @@ func aggregateEffectiveConfigurations(prs []ghpkg.PullRequest, runs []TaskRunRec
 	for _, st := range rows {
 		rw := st.rework.finish()
 		row := st.row
+		row.EffortLabel = modelStatsEffortLabel(row.Effort, row.InferredRuns)
 		row.FirstPassMerged, row.FirstPassMergeRate = rw.FirstPassMerged, rw.FirstPassMergeRate
 		row.AvgReviewRounds, row.AvgFixAttempts = rw.AvgReviewRounds, rw.AvgFixAttempts
 		row.Backends, row.Backend = joinedBackends(st.backends)
@@ -334,6 +335,10 @@ func sortEffectiveConfigRows(rows []contributeEffectiveConfigRow, ranked bool) {
 // bucket: each of the bucket's PRs is in exactly one, so the PRs sum to the
 // bucket's. Effectiveness joins run stats for the same configuration only.
 type governorPRModelConfiguration struct {
+	Effort        string `json:"effort"`
+	EffortLabel   string `json:"effort_label"`
+	InferredRuns  int    `json:"inferred_runs,omitempty"`
+	UnknownRuns   int    `json:"unknown_runs,omitempty"`
 	ConfigID      string `json:"config_id"`
 	Configuration string `json:"configuration"`
 	Mode          string `json:"mode"`
@@ -393,7 +398,8 @@ func applyGovernorPRModelConfigurations(resp *governorPRModelsResponse, prs []gh
 		for id, sl := range slices {
 			b.Configurations = append(b.Configurations, governorPRModelConfiguration{
 				ConfigID: id, Configuration: sl.rc.ConfigLabel(), Mode: sl.rc.Mode, Legacy: sl.rc.Legacy,
-				PRs: sl.st.prs, Merged: sl.st.merged, governorPRModelSliceStats: sl.st.finish(), Rework: sl.st.rework.finish(),
+				Effort: governorPRModelEffortKey(sl.rc.ExecutorEffort),
+				PRs:    sl.st.prs, Merged: sl.st.merged, governorPRModelSliceStats: sl.st.finish(), Rework: sl.st.rework.finish(),
 			})
 		}
 		sort.Slice(b.Configurations, func(i, j int) bool {
@@ -430,7 +436,10 @@ func applyGovernorPRModelConfigurations(resp *governorPRModelsResponse, prs []gh
 	}
 	for _, p := range pairs {
 		eff := governorPRModelEffectivenessFor(p.row)
-		resp.Buckets[p.bucket].Configurations[p.config].Effectiveness = &eff
+		c := &resp.Buckets[p.bucket].Configurations[p.config]
+		c.Effectiveness = &eff
+		c.InferredRuns, c.UnknownRuns = p.row.InferredRuns, p.row.UnknownRuns
+		c.EffortLabel = modelStatsEffortLabel(c.Effort, c.InferredRuns)
 	}
 }
 
